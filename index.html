@@ -326,6 +326,14 @@ a { color: inherit; }
 .card[href="sources.html"]    { --c: var(--c-sky);    --c-bg: var(--c-sky-bg); }
 .card[href="digests.html"]    { --c: var(--c-rose);   --c-bg: var(--c-rose-bg); }
 .card[href="profile.html"]    { --c: var(--c-indigo); --c-bg: var(--c-indigo-bg); }
+.card[href="situations.html"] { --c: var(--jp-gold-deep); --c-bg: var(--jp-gold-soft); }
+/* правовые ситуации: широкая карточка над сеткой разделов */
+.card.is-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 22px; min-height: 0; }
+.card.is-wide .card-ic { flex: none; margin-bottom: 0; }
+.card.is-wide .card-wide-text { flex: 1; min-width: 0; }
+.card.is-wide p { max-width: 80ch; }
+.card-wide-go { flex: none; color: var(--jp-navy); font-size: 16px; font-weight: 500; white-space: nowrap; }
+@media (max-width: 560px) { .card.is-wide { flex-direction: column; align-items: flex-start; } }
 .card h3 { margin: 0 0 6px; color: var(--jp-ink); font-size: 19px; font-weight: 600; line-height: 1.3; }
 .card p { margin: 0; color: var(--jp-muted); font-size: 15px; line-height: 1.5; }
 /* тесты: главный раздел, выделен цветом */
@@ -524,6 +532,14 @@ a { color: inherit; }
     <section>
         <div class="section-title"><h2 id="sectionsTitle">Разделы</h2></div>
         <div class="cards">
+        <a href="situations.html" class="card is-wide">
+            <span class="card-ic" aria-hidden="true"><i class="fa-solid fa-scale-unbalanced"></i></span>
+            <div class="card-wide-text">
+                <h3 id="cardSituationsTitle">Правовые ситуации</h3>
+                <p id="cardSituationsDesc">Случаи из жизни подростка: работа, покупки, соцсети, полиция, семья. Перед проверкой вы отмечаете уверенность, а после разбора видите карту слабых тем и свои типичные заблуждения.</p>
+            </div>
+            <span class="card-wide-go" id="cardSituationsGo">Пройти диагностику</span>
+        </a>
         <a href="tests.html" class="card is-main">
             <span class="card-ic" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
             <h3 id="cardTestsTitle">Олимпиадные тесты</h3>
@@ -664,6 +680,9 @@ a { color: inherit; }
             cardSourcesDesc: "Сайты, телеграм-каналы, базы НПА и списки литературы.",
             cardDigestsTitle: "Дайджесты",
             cardDigestsDesc: "Короткие обзоры изменений в законодательстве и новостей права.",
+            cardSituationsTitle: "Правовые ситуации",
+            cardSituationsDesc: "Случаи из жизни подростка: работа, покупки, соцсети, полиция, семья. Перед проверкой вы отмечаете уверенность, а после разбора видите карту слабых тем и свои типичные заблуждения.",
+            cardSituationsGo: "Пройти диагностику",
             openSection: "Открыть раздел",
             copyright: "© 2026 JusPrep",
             tagOverdue: "Просрочено",
@@ -733,6 +752,9 @@ a { color: inherit; }
             cardSourcesDesc: "Сайттар, телеграм-арналар, НҚА базалары және әдебиеттер тізімі.",
             cardDigestsTitle: "Дайджесттер",
             cardDigestsDesc: "Заңнамадағы өзгерістер мен құқық жаңалықтарына қысқа шолулар.",
+            cardSituationsTitle: "Құқықтық жағдаяттар",
+            cardSituationsDesc: "Жасөспірім өміріндегі жағдайлар: жұмыс, сатып алу, әлеуметтік желілер, полиция, отбасы. Тексерер алдында сенімділікті белгілейсіз, талдаудан кейін әлсіз тақырыптар картасы мен өзіңіздің типтік қате түсініктеріңізді көресіз.",
+            cardSituationsGo: "Диагностикадан өту",
             openSection: "Бөлімді ашу",
             copyright: "© 2026 JusPrep",
             tagOverdue: "Мерзімі өтті",
@@ -879,6 +901,9 @@ a { color: inherit; }
             'cardSourcesDesc': 'cardSourcesDesc',
             'cardDigestsTitle': 'cardDigestsTitle',
             'cardDigestsDesc': 'cardDigestsDesc',
+            'cardSituationsTitle': 'cardSituationsTitle',
+            'cardSituationsDesc': 'cardSituationsDesc',
+            'cardSituationsGo': 'cardSituationsGo',
             'openSection': 'openSection',
             'openSection2': 'openSection',
             'openSection3': 'openSection',
