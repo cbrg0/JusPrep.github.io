@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-kz="JusPrep - Құқықтық жағдаяттар">JusPrep - Правовые ситуации</title>
+<meta name="description" content="Правовые ситуации из жизни подростка с разбором ловушек, картой слабых тем и проверкой уверенности. На русском и казахском.">
+<script src="/tests/i18n.js"></script>
+<script>/* Если i18n.js не загрузился, страница работает на русском */window.JP=window.JP||{lang:"ru",isKz:false,t:function(r){return r},localize:function(q){return q},localizeModules:function(m){return m},applyStatic:function(){}};</script>
+<link rel="stylesheet" href="/assets/css/jp.css">
+<style>
+/* ===================== Раздел «Ситуации» ===================== */
+.sx { --sx-ok-line: #9fd1b5; --sx-err-line: #eba59d; }
+.sx [hidden] { display: none !important; }
+
+.sx-start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 48px; }
+.sx-start-note { color: var(--jp-muted); font-size: 15px; }
+
+.sx-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 20px;
+    border: 1px solid var(--jp-navy); border-radius: var(--jp-r-sm);
+    background: var(--jp-navy); color: #fff;
+    font-size: 16px; font-weight: 500; cursor: pointer;
+}
+.sx-btn:hover:not(:disabled) { background: var(--jp-navy-hover); border-color: var(--jp-navy-hover); }
+.sx-btn:disabled { background: var(--jp-shade); border-color: var(--jp-line); color: var(--jp-muted); cursor: not-allowed; }
+.sx-btn-ghost { background: var(--jp-surface); border-color: var(--jp-line-strong); color: var(--jp-ink); }
+.sx-btn-ghost:hover:not(:disabled) { background: var(--jp-surface); border-color: var(--jp-navy); color: var(--jp-navy); }
+.sx-link { padding: 0; border: 0; background: none; color: var(--jp-muted); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sx-link:hover { color: var(--jp-err); }
+
+.sx-small { margin: 8px 0 0; color: var(--jp-muted); font-size: 14px; line-height: 1.5; }
+.sx-k { color: var(--jp-muted); }
+
+/* ---------- карта ---------- */
+.sx-map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
+.sx-map-head h2, .sx-empty h2, .sx-topics-title { margin: 0; font-size: 22px; font-weight: 600; }
+.sx-empty { max-width: 64ch; margin: 0 0 48px; padding: 22px 24px; border: 1px dashed var(--jp-line-strong); border-radius: var(--jp-r); }
+.sx-empty p { margin: 8px 0 0; color: var(--jp-muted); }
+
+.sx-map { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; margin: 0 0 48px; }
+.sx-side { display: grid; gap: 20px; align-content: start; }
+.sx-panel { padding: 20px 22px; background: var(--jp-surface); border: 1px solid var(--jp-line); border-radius: var(--jp-r); box-shadow: var(--jp-shadow); }
+.sx-panel h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+.sx-panel > p { margin: 0 0 12px; }
+
+.sx-topics { list-style: none; margin: 0; padding: 0; }
+.sx-topic-row { padding: 12px 0; }
+.sx-topic-row + .sx-topic-row { border-top: 1px solid var(--jp-line); }
+.sx-topic-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sx-topic-name { font-weight: 600; }
+.sx-topic-body { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.sx-topic-count { color: var(--jp-muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.sx-status { flex: none; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.sx-status.is-none { background: var(--jp-shade); color: var(--jp-muted); }
+.sx-status.is-conf { background: var(--jp-err); color: #fff; }
+.sx-status.is-weak { background: var(--jp-err-bg); color: #7a1a12; }
+.sx-status.is-fix  { background: var(--jp-gold-soft); color: var(--jp-gold-ink); }
+.sx-status.is-good { background: var(--jp-ok-bg); color: #14512f; }
+
+/* полоска ответов: каждый квадрат один ответ */
+.sx-strip { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.sx-strip-empty { color: var(--jp-muted); font-size: 14px; }
+.sx-sq { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; }
+.sx-sq.ok-full  { background: var(--jp-ok); }
+.sx-sq.ok-weak  { background: var(--jp-ok-bg); box-shadow: inset 0 0 0 2px var(--sx-ok-line); }
+.sx-sq.err-weak { background: var(--jp-err-bg); box-shadow: inset 0 0 0 2px var(--sx-err-line); }
+.sx-sq.err-full { background: var(--jp-err); }
+.sx-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; color: var(--jp-muted); font-size: 13px; }
+.sx-legend .sx-sq { margin-right: 6px; }
+
+/* заблуждения */
+.sx-mis-list { list-style: none; margin: 0; padding: 0; }
+.sx-mis { padding: 10px 0; }
+.sx-mis + .sx-mis { border-top: 1px solid var(--jp-line); }
+.sx-mis-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sx-mis-title { font-weight: 600; }
+.sx-mis-count { flex: none; color: var(--jp-err); font-size: 14px; white-space: nowrap; }
+.sx-mis.is-fixed .sx-mis-title { color: var(--jp-muted); }
+.sx-mis.is-fixed .sx-mis-count { color: var(--jp-ok); }
+.sx-mis-fix { margin: 4px 0 0; color: var(--jp-text); font-size: 15px; line-height: 1.5; }
+
+/* калибровка уверенности */
+.sx-cal { display: grid; gap: 10px; }
+.sx-cal-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 112px; align-items: center; gap: 12px; font-size: 15px; }
+.sx-cal-num { color: var(--jp-muted); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.sx-bar { position: relative; height: 10px; border-radius: 999px; background: var(--jp-shade); box-shadow: inset 0 0 0 1px var(--jp-line); }
+.sx-bar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--jp-navy); }
+.sx-bar-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--jp-gold-deep); }
+.sx-bar-empty { opacity: .5; }
+
+/* список тем */
+.sx-topics-title { margin: 0 0 14px; }
+.sx-topic-pick { grid-template-columns: minmax(0, 1fr) auto; }
+.sx-topic-pick h3 { margin: 0 0 4px; font-size: 19px; font-weight: 600; }
+.sx-topic-pick p { margin: 0; color: var(--jp-muted); font-size: 15px; }
+
+/* ---------- вопрос ---------- */
+.sx-quiz { max-width: 860px; }
+.sx-quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 20px; }
+.sx-q-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.sx-chip { padding: 3px 10px; border-radius: 999px; background: var(--jp-tint); color: var(--jp-navy); font-size: 14px; font-weight: 500; }
+.sx-counter { color: var(--jp-muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.sx-progress { height: 4px; margin: 0 0 18px; border-radius: 999px; background: var(--jp-shade); overflow: hidden; }
+.sx-progress span { display: block; height: 100%; background: var(--jp-navy); }
+
+.sx-card { padding: 26px 28px; background: var(--jp-surface); border: 1px solid var(--jp-line); border-radius: var(--jp-r); box-shadow: var(--jp-shadow); }
+.sx-situation { margin: 0 0 16px; font-size: 18px; line-height: 1.65; color: var(--jp-text); max-width: 70ch; }
+.sx-question { margin: 0 0 16px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+
+.sx-opts { display: grid; gap: 8px; }
+.sx-opt {
+    display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 12px;
+    width: 100%; padding: 12px 14px; text-align: left;
+    border: 1px solid var(--jp-line); border-radius: var(--jp-r-sm); background: var(--jp-surface);
+    color: var(--jp-ink); font-size: 16px; line-height: 1.5; cursor: pointer;
+}
+.sx-opt:hover:not(:disabled) { border-color: var(--jp-line-strong); background: #fafbfc; }
+.sx-opt-letter {
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid var(--jp-line-strong); color: var(--jp-muted); font-size: 14px; font-weight: 600;
+}
+.sx-opt-text { padding-top: 3px; }
+.sx-opt.is-picked { border-color: var(--jp-navy); background: var(--jp-tint); box-shadow: inset 0 0 0 1px var(--jp-navy); }
+.sx-opt.is-picked .sx-opt-letter { border-color: var(--jp-navy); background: var(--jp-navy); color: #fff; }
+.sx-opt:disabled { cursor: default; }
+.sx-opt.is-right { border-color: var(--jp-ok); background: var(--jp-ok-bg); box-shadow: inset 0 0 0 1px var(--jp-ok); }
+.sx-opt.is-right .sx-opt-letter { border-color: var(--jp-ok); background: var(--jp-ok); color: #fff; }
+.sx-opt.is-wrong { border-color: var(--jp-err); background: var(--jp-err-bg); box-shadow: inset 0 0 0 1px var(--jp-err); }
+.sx-opt.is-wrong .sx-opt-letter { border-color: var(--jp-err); background: var(--jp-err); color: #fff; }
+.sx-opt.is-dim { opacity: .62; }
+
+.sx-conf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--jp-line); }
+.sx-conf-label { font-weight: 600; font-size: 16px; }
+.sx-conf-btns { display: inline-flex; padding: 3px; border: 1px solid var(--jp-line-strong); border-radius: 8px; background: var(--jp-surface); }
+.sx-conf-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 5px; background: transparent; color: var(--jp-text); font-size: 15px; font-weight: 500; cursor: pointer; }
+.sx-conf-btn:hover:not(:disabled) { color: var(--jp-navy); background: var(--jp-tint); }
+.sx-conf-btn.is-picked, .sx-conf-btn.is-picked:hover { background: var(--jp-navy); color: #fff; }
+.sx-conf-btn:disabled { cursor: default; }
+.sx-conf-btn:disabled:not(.is-picked) { color: var(--jp-muted); }
+
+.sx-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin: 20px 0 0; }
+.sx-hint { color: var(--jp-muted); font-size: 14px; }
+
+/* ---------- разбор ---------- */
+#sxFeedback { scroll-margin-top: 16px; }
+.sx-verdict { margin: 20px 0 0; padding: 14px 18px; border-radius: var(--jp-r-sm); font-size: 17px; font-weight: 500; line-height: 1.5; scroll-margin-top: 16px; }
+.sx-verdict.ok-full  { background: var(--jp-ok-bg); color: #14512f; border-left: 4px solid var(--jp-ok); }
+.sx-verdict.ok-weak  { background: var(--jp-ok-bg); color: #14512f; border-left: 4px dashed var(--jp-ok); }
+.sx-verdict.err-weak { background: var(--jp-err-bg); color: #7a1a12; border-left: 4px dashed var(--jp-err); }
+.sx-verdict.err-full { background: var(--jp-err); color: #fff; }
+
+.sx-fb-block { margin: 14px 0 0; padding: 18px 22px; background: var(--jp-surface); border: 1px solid var(--jp-line); border-radius: var(--jp-r); }
+.sx-fb-block h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--jp-muted); }
+.sx-fb-block h4:not(:first-child) { margin-top: 14px; }
+.sx-fb-block p { margin: 0; line-height: 1.6; max-width: 72ch; }
+.sx-fb-block p + p { margin-top: 8px; }
+.sx-mis-chip { display: inline-block; margin: 0 0 12px !important; padding: 4px 12px; border-radius: 999px; background: var(--jp-err-bg); color: #7a1a12; font-size: 15px; font-weight: 500; }
+.sx-right-answer { font-weight: 600; color: #14512f; }
+.sx-norm { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 12px !important; padding-top: 10px; border-top: 1px solid var(--jp-line); font-size: 15px; }
+.sx-norm span { color: var(--jp-muted); }
+.sx-fb-act { border-left: 4px solid var(--jp-navy); border-radius: 0 var(--jp-r) var(--jp-r) 0; }
+
+.sx-sv-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 44px; align-items: center; gap: 10px; margin: 6px 0; font-size: 15px; }
+.sx-sv-letter { font-weight: 600; color: var(--jp-muted); }
+.sx-sv-num { text-align: right; font-variant-numeric: tabular-nums; }
+.sx-sv-row .sx-bar-fill { background: var(--jp-line-strong); }
+.sx-sv-row.is-ok .sx-bar-fill { background: var(--jp-ok); }
+.sx-sv-row.is-ok .sx-sv-letter, .sx-sv-row.is-ok .sx-sv-num { color: var(--jp-ok); }
+
+.sx-others { margin: 14px 0 0; padding: 0 22px; background: var(--jp-surface); border: 1px solid var(--jp-line); border-radius: var(--jp-r); }
+.sx-others summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+.sx-other { padding: 12px 0; border-top: 1px solid var(--jp-line); }
+.sx-other p { margin: 0; line-height: 1.55; }
+.sx-other p + p { margin-top: 6px; }
+.sx-other-title { font-weight: 500; }
+
+/* ---------- итог ---------- */
+.sx-result h1 { margin: 0 0 6px; font-size: clamp(30px, 4.4vw, 40px); font-weight: 600; }
+.sx-score { margin: 0 0 24px; font-size: 20px; }
+.sx-score b { font-size: 28px; font-variant-numeric: tabular-nums; }
+.sx-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0 0 28px; }
+.sx-span { grid-column: 1 / -1; }
+.sx-cerr { list-style: none; margin: 8px 0 0; padding: 0; }
+.sx-cerr li { padding: 10px 0; border-top: 1px solid var(--jp-line); }
+.sx-cerr p { margin: 0; line-height: 1.5; }
+.sx-cerr p + p { margin-top: 4px; }
+.sx-cerr-q { font-weight: 600; }
+.sx-chip-line { margin: 0 0 6px !important; }
+.sx-chip-line .sx-chip { font-size: 13px; }
+.sx-cerr-s { color: var(--jp-text); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+@media (max-width: 900px) {
+    .sx-map, .sx-result-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .sx-card { padding: 18px 16px; }
+    .sx-situation { font-size: 17px; }
+    .sx-conf-btns { width: 100%; }
+    .sx-conf-btn { flex: 1; padding: 0 6px; }
+    .sx-cal-row { grid-template-columns: 92px minmax(0, 1fr); }
+    .sx-cal-num { grid-column: 2; text-align: left; margin-top: -4px; }
+    .sx-topic-body { flex-wrap: wrap; }
+    .sx-actions { justify-content: stretch; }
+    .sx-actions .sx-btn { flex: 1; }
+    .sx-fb-block { padding: 16px; }
+    .sx-others { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="jp-top">
+    <a href="index.html" class="jp-brand"><span class="jp-mark" aria-hidden="true">J</span>JusPrep</a>
+    <a href="index.html" class="jp-toplink" data-kz="← Басты бет">← Главная</a>
+</header>
+
+<main class="jp-wrap sx">
+
+    <section id="sxIntro">
+        <h1 data-kz="Құқықтық жағдаяттар">Правовые ситуации</h1>
+        <p class="jp-lead" data-kz="Жасөспірім өміріндегі қысқа жағдайлар: жұмыс, сатып алу, әлеуметтік желілер, полиция, отбасы. Тексерер алдында жауабыңызға қаншалықты сенімді екеніңізді белгілейсіз, кейін талдауды көресіз: қате нұсқа неге дұрыс сияқты көрінеді және істі қандай норма шешеді.">Короткие случаи из жизни подростка: работа, покупки, соцсети, полиция, семья. Перед проверкой вы отмечаете, насколько уверены в ответе, а после видите разбор: почему неверный вариант кажется правильным и какая норма решает дело.</p>
+
+        <aside class="jp-note">
+            <p data-kz-html="&lt;strong&gt;Сенімділікті неге белгілеу керек.&lt;/strong&gt; JusPrep сауалнамасында (11–12-сыныптың 61 оқушысы) «толық сенімдімін» деп белгіленген жауаптардың тек 40%-ы дұрыс болды, «сенімсіз» деген жауаптармен бірдей. Ең қауіпті қателер сенімді қателер: адам күмәнданбаған нәрсесін тексермейді.">
+                <strong>Зачем отмечать уверенность.</strong> В опросе JusPrep (61 ученик 11–12 классов) ответы с отметкой «полностью уверен» оказались верными лишь в 40% случаев, так же часто, как ответы с отметкой «не уверен». Самые опасные ошибки уверенные: человек не проверяет то, в чём не сомневается.
+            </p>
+        </aside>
+
+        <div class="sx-start">
+            <button type="button" class="sx-btn" id="sxDiagBtn" data-kz="Диагностикадан бастау">Начать с диагностики</button>
+            <button type="button" class="sx-btn sx-btn-ghost" id="sxTrainBtn">Тренировать слабые места</button>
+            <span class="sx-start-note"><span data-kz="Диагностика: әр тақырыптан екі жағдаят, барлығы">Диагностика: по две ситуации из каждой темы, всего</span> <span id="sxCountDiag">14</span><span data-kz=". Банкте">. В банке</span> <span id="sxCountTasks">26</span><span data-kz=" жағдаят."> ситуаций.</span></span>
+        </div>
+
+        <div id="sxMap"></div>
+
+        <h2 class="sx-topics-title" data-kz="Тақырыптар бойынша">По темам</h2>
+        <ul class="jp-register" id="sxTopicList"></ul>
+    </section>
+
+    <section id="sxQuiz" class="sx-quiz" hidden>
+        <div class="sx-quiz-top">
+            <button type="button" class="sx-link" id="sxQuit" data-kz="← Картаға оралу">← К карте знаний</button>
+        </div>
+        <div id="sxQuizBody"></div>
+    </section>
+
+    <section id="sxResult" class="sx-result" hidden>
+        <div id="sxResultBody"></div>
+    </section>
+
+</main>
+
+<footer class="jp-foot">
+    <span data-kz="© 2026 JusPrep. Нормалар 2026 жылғы желтоқсандағы ҚР НҚА редакцияларымен салыстырылды.">© 2026 JusPrep. Нормы сверены с редакциями НПА РК на декабрь 2026 года.</span>
+</footer>
+
+<script src="/assets/data/situations.js"></script>
+<script src="/assets/js/situations.js"></script>
+
+<script type="module">
+    /* Сохранение итога серии в личный кабинет, как у тестов (коллекция attempts) */
+    let auth = null, db = null, fs = null;
+    try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js");
+        const authMod = await import("https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js");
+        fs = await import("https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js");
+        const app = initializeApp({
+            apiKey: "AIzaSyBxECtixerAiOZAntZqdk9OLAiwC3-xvI8",
+            authDomain: "jusprep-e9ad2.firebaseapp.com",
+            projectId: "jusprep-e9ad2",
+            storageBucket: "jusprep-e9ad2.firebasestorage.app",
+            messagingSenderId: "832094265855",
+            appId: "1:832094265855:web:df390cb36037d457a687ca"
+        });
+        auth = authMod.getAuth(app);
+        db = fs.getFirestore(app);
+    } catch (e) {
+        console.warn("Firebase недоступен, результаты остаются в браузере", e);
+    }
+
+    window.JP_SAVE_ATTEMPT = async function (title, score, maxScore) {
+        if (!auth || !db) return "err";
+        await auth.authStateReady?.();
+        const user = auth.currentUser;
+        if (!user) return "off";
+        try {
+            await fs.addDoc(fs.collection(db, "attempts"), {
+                userId: user.uid,
+                title: title,
+                type: "situations",
+                score: score,
+                maxScore: maxScore,
+                createdAt: new Date().toLocaleDateString("ru-RU")
+            });
+            return "ok";
+        } catch (e) {
+            console.error("Ошибка сохранения результата", e);
+            return "err";
+        }
+    };
+</script>
+
+</body>
+</html>
